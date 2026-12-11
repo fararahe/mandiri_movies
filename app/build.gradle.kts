@@ -39,7 +39,11 @@ android {
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                buildConfigField("String", "BASE_URL", "\"https://api.themoviedb.org/3/\"")
             }
+        }
+        debug {
+            buildConfigField("String", "BASE_URL", "\"https://api.themoviedb.org/3/\"")
         }
     }
     compileOptions {
