@@ -1,7 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt.android)
 }
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        load(file.inputStream())
+    }
+}
+val tmdbApiKey = localProperties.getProperty("TMDB_API_KEY") ?: ""
 
 android {
     namespace = "com.fara.movies"
@@ -17,10 +29,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
     }
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -33,23 +48,55 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
 dependencies {
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    with(libs) {
+        // Core & Compose
+        implementation(platform(androidx.compose.bom))
+        implementation(androidx.core.ktx)
+        implementation(androidx.lifecycle.runtime.ktx)
+        implementation(androidx.lifecycle.runtime.compose)
+        implementation(androidx.lifecycle.viewmodel.compose)
+        implementation(androidx.activity.compose)
+        implementation(androidx.compose.material3)
+        implementation(androidx.compose.ui)
+        implementation(androidx.compose.ui.graphics)
+        implementation(androidx.compose.ui.tooling.preview)
+
+        // Navigation & Hilt
+        implementation(androidx.navigation.compose)
+        implementation(androidx.hilt.navigation.compose)
+        implementation(hilt.android)
+        ksp(hilt.compiler)
+
+        // Networking & Moshi
+        implementation(retrofit.core)
+        implementation(retrofit.converter.moshi)
+        implementation(okhttp.core)
+        implementation(okhttp.logging)
+        implementation(moshi.kotlin)
+        ksp(moshi.codegen)
+
+        // Chucker
+        debugImplementation(chucker.debug)
+        releaseImplementation(chucker.release)
+
+        // Paging 3, Coil & YouTube Player
+        implementation(androidx.paging.runtime)
+        implementation(androidx.paging.compose)
+        implementation(coil.compose)
+        implementation(youtube.player)
+
+        // Testing & Debug UI
+        testImplementation(junit)
+        androidTestImplementation(platform(androidx.compose.bom))
+        androidTestImplementation(androidx.junit)
+        androidTestImplementation(androidx.espresso.core)
+        androidTestImplementation(androidx.compose.ui.test.junit4)
+        debugImplementation(androidx.compose.ui.tooling)
+        debugImplementation(androidx.compose.ui.test.manifest)
+    }
 }
