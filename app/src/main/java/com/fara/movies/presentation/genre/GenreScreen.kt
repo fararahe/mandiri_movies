@@ -1,5 +1,6 @@
 package com.fara.movies.presentation.genre
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -129,6 +130,11 @@ fun GenreContent(
 }
 
 @Preview(showBackground = true, name = "Genre Screen - Success")
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "Genre Screen - Dark"
+)
 @Composable
 private fun GenreScreenPreview() {
     MoviesTheme {
@@ -152,6 +158,11 @@ private fun GenreScreenPreview() {
 }
 
 @Preview(showBackground = true, name = "Genre Screen - Error")
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "Genre Screen - Dark"
+)
 @Composable
 private fun GenreScreenErrorPreview() {
     MoviesTheme {

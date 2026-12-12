@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.fara.movies.presentation.detail.MovieDetailScreen
 import com.fara.movies.presentation.genre.GenreScreen
 import com.fara.movies.presentation.movies.MovieListScreen
 import kotlinx.serialization.Serializable
@@ -48,9 +49,14 @@ fun AppNavHost(
             MovieListScreen(
                 onBackClick = { navController.navigateUp() },
                 onMovieClick = { movieId ->
-                    // Siap disambungkan ke MovieDetailScreen di tahap berikutnya
-                    // navController.navigate(MovieDetailRoute(movieId = movieId))
+                    navController.navigate(MovieDetailRoute(movieId = movieId))
                 }
+            )
+        }
+
+        composable<MovieDetailRoute> {
+            MovieDetailScreen(
+                onBackClick = { navController.navigateUp() }
             )
         }
     }

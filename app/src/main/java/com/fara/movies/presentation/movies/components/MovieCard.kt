@@ -124,8 +124,6 @@ fun MovieCard(
                     }
                 )
 
-                Log.d("posterurl", movie.posterUrl)
-
                 // Rating badge di pojok kanan atas
                 Row(
                     modifier = Modifier

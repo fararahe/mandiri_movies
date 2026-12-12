@@ -1,5 +1,6 @@
 package com.fara.movies.presentation.movies
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -212,6 +213,11 @@ fun MovieListContent(
 }
 
 @Preview(showBackground = true, name = "Movie List Screen Load")
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "Movie List Screen Load - Dark"
+)
 @Composable
 private fun MovieListScreenLoadPreview() {
     val sampleMovies = flowOf(
@@ -272,6 +278,11 @@ private fun MovieListScreenLoadPreview() {
 }
 
 @Preview(showBackground = true, name = "Movie List Screen")
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "Movie List Screen - Dark"
+)
 @Composable
 private fun MovieListScreenPreview() {
     val sampleMovies = flowOf(
