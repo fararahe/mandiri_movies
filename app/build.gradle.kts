@@ -57,6 +57,11 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests {
+            isReturnDefaultValues = true
+        }
+    }
 }
 
 dependencies {
@@ -103,13 +108,19 @@ dependencies {
         implementation(androidx.compose.material.icons.core)
         implementation(androidx.compose.material.icons.extended)
 
-        // Testing & Debug UI
-        testImplementation(junit)
-        androidTestImplementation(platform(androidx.compose.bom))
-        androidTestImplementation(androidx.junit)
-        androidTestImplementation(androidx.espresso.core)
-        androidTestImplementation(androidx.compose.ui.test.junit4)
-        debugImplementation(androidx.compose.ui.tooling)
-        debugImplementation(androidx.compose.ui.test.manifest)
+        // Unit Testing (src/test)
+        testImplementation(libs.junit)
+        testImplementation(libs.kotlinx.coroutines.test)
+        testImplementation(libs.mockk)
+        testImplementation(libs.androidx.paging.testing)
+        testImplementation(libs.androidx.paging.common)
+
+        // Android UI Testing (src/androidTest)
+        androidTestImplementation(platform(libs.androidx.compose.bom))
+        androidTestImplementation(libs.androidx.junit)
+        androidTestImplementation(libs.androidx.espresso.core)
+        androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+        debugImplementation(libs.androidx.compose.ui.tooling)
+        debugImplementation(libs.androidx.compose.ui.test.manifest)
     }
 }
