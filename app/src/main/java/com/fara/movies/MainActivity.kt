@@ -10,7 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import com.fara.movies.common.ui.theme.MoviesTheme
-import com.fara.movies.presentation.genre.GenreScreen
+import com.fara.movies.presentation.navigation.AppNavHost
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -33,9 +33,7 @@ class MainActivity : ComponentActivity() {
             }
 
             MoviesTheme {
-                GenreScreen(
-                    onGenreClick = { _, _ -> /* Nanti disambung ke Navigation */ }
-                )
+                AppNavHost()
             }
         }
     }

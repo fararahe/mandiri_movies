@@ -20,9 +20,17 @@ interface TmdbApi {
         @Query("page") page: Int
     ): MovieListResponseDto
 
+    @GET("search/movie")
+    suspend fun searchMovies(
+        @Query("query") query: String,
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
+    ): MovieListResponseDto
+
     @GET("movie/{movie_id}")
     suspend fun getMovieDetail(
-        @Path("movie_id") movieId: Int
+        @Path("movie_id") movieId: Int,
+        @Query("append_to_response") appendToResponse: String = "videos,reviews"
     ): MovieDetailDto
 
     @GET("movie/{movie_id}/reviews")

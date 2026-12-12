@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
 }
@@ -40,10 +41,12 @@ android {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
                 buildConfigField("String", "BASE_URL", "\"https://api.themoviedb.org/3/\"")
+                buildConfigField("String", "IMAGE_URL", "\"https://image.tmdb.org/t/p/w500/\"")
             }
         }
         debug {
             buildConfigField("String", "BASE_URL", "\"https://api.themoviedb.org/3/\"")
+            buildConfigField("String", "IMAGE_URL", "\"https://image.tmdb.org/t/p/w500/\"")
         }
     }
     compileOptions {
@@ -71,9 +74,10 @@ dependencies {
         implementation(androidx.compose.ui.graphics)
         implementation(androidx.compose.ui.tooling.preview)
 
-        // Navigation & Hilt
+        // Navigation & Hilt & Serialization
         implementation(androidx.navigation.compose)
         implementation(androidx.hilt.navigation.compose)
+        implementation(kotlinx.serialization.json)
         implementation(hilt.android)
         ksp(hilt.compiler)
 

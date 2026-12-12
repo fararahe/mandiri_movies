@@ -18,7 +18,15 @@ fun GenreDto.toDomain(): Genre = Genre(
 fun MovieDto.toDomain(): Movie = Movie(
     id = id,
     title = title,
-    posterUrl = posterPath?.let { "${BuildConfig.BASE_URL}$it" }.orEmpty(),
+    overview = overview.orEmpty(),
+    posterUrl = posterPath
+        ?.takeIf { it.isNotBlank() }
+        ?.let { "${BuildConfig.IMAGE_URL}${it.trimStart('/')}" }
+        .orEmpty(),
+    backdropUrl = backdropPath
+        ?.takeIf { it.isNotBlank() }
+        ?.let { "${BuildConfig.IMAGE_URL}${it.trimStart('/')}" }
+        .orEmpty(),
     releaseDate = releaseDate.orEmpty(),
     voteAverage = voteAverage ?: 0.0
 )
@@ -27,8 +35,14 @@ fun MovieDetailDto.toDomain(): MovieDetail = MovieDetail(
     id = id,
     title = title,
     overview = overview.orEmpty(),
-    backdropUrl = backdropPath?.let { "${BuildConfig.BASE_URL}$it" }.orEmpty(),
-    posterUrl = posterPath?.let { "${BuildConfig.BASE_URL}$it" }.orEmpty(),
+    posterUrl = posterPath
+        ?.takeIf { it.isNotBlank() }
+        ?.let { "${BuildConfig.IMAGE_URL}${it.trimStart('/')}" }
+        .orEmpty(),
+    backdropUrl = backdropPath
+        ?.takeIf { it.isNotBlank() }
+        ?.let { "${BuildConfig.IMAGE_URL}${it.trimStart('/')}" }
+        .orEmpty(),
     releaseDate = releaseDate.orEmpty(),
     runtime = runtime ?: 0,
     voteAverage = voteAverage ?: 0.0,

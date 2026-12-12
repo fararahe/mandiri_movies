@@ -8,6 +8,7 @@ import com.fara.movies.common.util.safeApiCall
 import com.fara.movies.data.mapper.toDomain
 import com.fara.movies.data.paging.MoviesPagingSource
 import com.fara.movies.data.paging.ReviewsPagingSource
+import com.fara.movies.data.paging.SearchMoviesPagingSource
 import com.fara.movies.data.remote.api.TmdbApi
 import com.fara.movies.domain.model.Genre
 import com.fara.movies.domain.model.Movie
@@ -32,6 +33,13 @@ class MovieRepositoryImpl @Inject constructor(
                 enablePlaceholders = false
             ),
             pagingSourceFactory = { MoviesPagingSource(api = api, genreId = genreId) }
+        ).flow
+    }
+
+    override fun searchMovies(query: String): Flow<PagingData<Movie>> {
+        return Pager(
+            config = PagingConfig(pageSize = 20, enablePlaceholders = false),
+            pagingSourceFactory = { SearchMoviesPagingSource(api = api, query = query) }
         ).flow
     }
 
