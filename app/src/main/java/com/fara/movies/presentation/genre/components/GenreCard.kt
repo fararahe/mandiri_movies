@@ -41,7 +41,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fara.movies.domain.model.Genre
-import com.fara.movies.presentation.common.toIcon
+import com.fara.movies.common.util.toIcon
 
 
 @Composable

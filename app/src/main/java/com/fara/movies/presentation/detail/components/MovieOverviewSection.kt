@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.fara.movies.common.ui.theme.MoviesTheme
 import com.fara.movies.domain.model.Genre
-import com.fara.movies.presentation.common.toIcon
+import com.fara.movies.common.util.toIcon
 
 @Composable
 fun MovieOverviewSection(

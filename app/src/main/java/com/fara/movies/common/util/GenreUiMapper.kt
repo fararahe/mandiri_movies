@@ -1,4 +1,4 @@
-package com.fara.movies.presentation.common
+package com.fara.movies.common.util
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
