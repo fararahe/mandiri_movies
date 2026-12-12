@@ -60,6 +60,7 @@ dependencies {
     with(libs) {
         // Core & Compose
         implementation(platform(androidx.compose.bom))
+        implementation(androidx.compose.foundation)
         implementation(androidx.core.ktx)
         implementation(androidx.lifecycle.runtime.ktx)
         implementation(androidx.lifecycle.runtime.compose)
@@ -93,6 +94,10 @@ dependencies {
         implementation(androidx.paging.compose)
         implementation(coil.compose)
         implementation(youtube.player)
+
+        // Icons
+        implementation(androidx.compose.material.icons.core)
+        implementation(androidx.compose.material.icons.extended)
 
         // Testing & Debug UI
         testImplementation(junit)
