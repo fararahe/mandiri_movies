@@ -6,11 +6,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -21,16 +23,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -51,6 +58,7 @@ import com.fara.movies.domain.model.Review
 import com.fara.movies.presentation.detail.components.MovieDetailHeader
 import com.fara.movies.presentation.detail.components.MovieDetailTopBar
 import com.fara.movies.presentation.detail.components.MovieOverviewSection
+import com.fara.movies.presentation.detail.components.YoutubeTrailerPlayer
 import com.fara.movies.presentation.detail.components.movieReviewSection
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -71,6 +79,7 @@ fun MovieDetailScreen(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MovieDetailContent(
     uiState: MovieDetailUiState,
@@ -92,6 +101,7 @@ fun MovieDetailContent(
             listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 500
         }
     }
+    var activeTrailerKey by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         modifier = modifier,
@@ -145,7 +155,7 @@ fun MovieDetailContent(
                                 numOfReview = reviews.itemCount,
                                 trailerKey = uiState.trailerKey,
                                 onPlayTrailerClick = { key ->
-                                    uriHandler.openUri("https://www.youtube.com/watch?v=$key")
+                                    activeTrailerKey = key
                                 }
                             )
                         }
@@ -192,6 +202,32 @@ fun MovieDetailContent(
                         imageVector = Icons.Rounded.KeyboardArrowUp,
                         contentDescription = "Scroll to top"
                     )
+                }
+            }
+
+            activeTrailerKey?.let { videoId ->
+                val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+                ModalBottomSheet(
+                    onDismissRequest = { activeTrailerKey = null },
+                    sheetState = sheetState,
+                    containerColor = colors.surface
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
+                            .padding(bottom = 28.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = uiState.movieDetail?.title ?: "Official Trailer",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = colors.onSurface
+                        )
+
+                        YoutubeTrailerPlayer(videoId = videoId)
+                    }
                 }
             }
         }
